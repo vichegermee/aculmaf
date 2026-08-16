@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Dons — ACULMAF</title>
+<link rel="stylesheet" href="styles/organic.css">
+<style>
+  body { margin: 0; text-wrap: pretty; }
+  a { color: var(--color-accent-700); }
+  a:hover { color: var(--color-accent-800); }
+</style>
+</head>
+<body>
+
+<nav class="nav" style="position:sticky;top:0;z-index:50;background:var(--color-bg);box-shadow:var(--shadow-sm);padding:16px clamp(20px,5vw,64px);row-gap:8px">
+  <span class="nav-brand">ACULMAF</span>
+  <a href="index.html">Accueil</a>
+  <a href="a-propos.html">À propos</a>
+  <a href="evenements.html">Événements</a>
+  <a href="galerie.html">Galerie</a>
+  <a href="dons.html" aria-current="page">Dons</a>
+  <a href="contact.html">Contact</a>
+</nav>
+<div style="background:var(--color-accent-100);color:var(--color-accent-800);padding:10px clamp(20px,5vw,64px);display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;font-size:13px;text-align:center">
+  <span class="tag tag-accent">FIAMA 2026</span>
+  <span>2<sup>e</sup> édition du Festival International des Arts et de la Culture Mafa — du 14 au 17 décembre 2026 à Koza</span>
+  <a href="evenements.html" style="color:var(--color-accent-800);font-weight:600">Voir le programme →</a>
+</div>
+
+<header style="max-width:1200px;margin:0 auto;padding:calc(3*28px) clamp(20px,5vw,72px) calc(1.5*28px)">
+  <span class="tag tag-accent-2" style="margin-bottom:16px;display:inline-flex">Nous soutenir</span>
+  <h1 style="font-size:clamp(34px,4.6vw,54px);line-height:1.08;margin:0 0 18px;max-width:18ch">Votre don préserve un patrimoine mondial</h1>
+  <p style="font-size:16.5px;line-height:1.65;max-width:64ch;margin:0;color:color-mix(in srgb, var(--color-text) 80%, transparent)">Depuis 2008, l'ACULMAF avance avec des moyens presque exclusivement endogènes. Chaque contribution accélère la sauvegarde des sites de Diy-Gid-Biy, la transmission de la langue Mafa aux jeunes générations et l'organisation du FIAMA 2026.</p>
+</header>
+
+<section style="max-width:1200px;margin:0 auto;padding:calc(1*28px) clamp(20px,5vw,72px) calc(2.5*28px)">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px">
+    <div class="card elev-sm">
+      <p class="card-kicker">Pourquoi donner</p>
+      <p class="card-title">Un patrimoine reconnu par l'UNESCO</p>
+      <p style="font-size:14px;line-height:1.6;color:color-mix(in srgb, var(--color-text) 78%, transparent);margin:0">Les sites de Diy-Gid-Biy sont inscrits au patrimoine mondial depuis juillet 2025 — leur préservation demande un entretien constant.</p>
+    </div>
+    <div class="card elev-sm">
+      <p class="card-kicker">Pourquoi donner</p>
+      <p class="card-title">Une transmission vivante</p>
+      <p style="font-size:14px;line-height:1.6;color:color-mix(in srgb, var(--color-text) 78%, transparent);margin:0">La langue Mafa s'enseigne déjà dans dix écoles du Mayo-Tsanaga ; votre don ouvre des cours en ligne pour la diaspora.</p>
+    </div>
+    <div class="card elev-sm">
+      <p class="card-kicker">Pourquoi donner</p>
+      <p class="card-title">Un festival ancré dans son terroir</p>
+      <p style="font-size:14px;line-height:1.6;color:color-mix(in srgb, var(--color-text) 78%, transparent);margin:0">Le FIAMA 2026 professionnalise les artisans locaux et fait vivre l'économie de Koza pendant quatre jours.</p>
+    </div>
+  </div>
+</section>
+
+<section style="max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,72px) calc(2.5*28px)">
+  <div style="background:var(--color-surface);border-radius:calc(28px*1.15);padding:clamp(28px,4vw,44px);box-shadow:var(--shadow-md)">
+    <span class="tag tag-accent" style="margin-bottom:14px;display:inline-flex">Paiement mobile</span>
+    <h2 style="font-size:clamp(24px,2.8vw,30px);margin:0 0 10px">Faire un don en ligne</h2>
+    <p style="font-size:15px;line-height:1.65;margin:0 0 28px;color:color-mix(in srgb, var(--color-text) 78%, transparent);max-width:60ch">Par Orange Money ou MTN Mobile Money. Vous recevrez une notification de confirmation sur votre téléphone, à valider avec votre code habituel — sans quitter cette page.</p>
+
+    <form id="don-form" style="display:grid;gap:20px;max-width:480px" novalidate>
+      <div class="field">
+        <label for="don-montant">Montant du don (FCFA)</label>
+        <input class="input" id="don-montant" name="amount" type="number" min="100" step="50" placeholder="5000" required />
+      </div>
+
+      <div class="field">
+        <label>Moyen de paiement</label>
+        <div style="display:grid;gap:10px;margin-top:6px">
+          <label class="radio">
+            <input type="radio" name="operator" value="orange" checked />
+            <span class="dot"></span>
+            Orange Money
+          </label>
+          <label class="radio">
+            <input type="radio" name="operator" value="mtn" />
+            <span class="dot"></span>
+            MTN Mobile Money
+          </label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="don-phone">Numéro de téléphone</label>
+        <input class="input" id="don-phone" name="phone" type="tel" inputmode="numeric" placeholder="6XX XXX XXX" required />
+      </div>
+
+      <div class="field">
+        <label for="don-nom">Nom complet (facultatif)</label>
+        <input class="input" id="don-nom" name="name" placeholder="Votre nom" />
+      </div>
+
+      <div id="don-erreur" role="alert" style="display:none;font-size:14px;color:var(--color-accent-800);background:var(--color-accent-100);border-radius:var(--radius-md);padding:12px 16px"></div>
+
+      <button type="submit" id="don-submit" class="btn btn-primary btn-block">Faire le don</button>
+    </form>
+  </div>
+</section>
+
+<section style="background:var(--color-accent-2-100)">
+  <div style="max-width:1200px;margin:0 auto;padding:calc(2.5*28px) clamp(20px,5vw,72px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px">
+    <div>
+      <h2 style="font-size:22px;margin:0 0 16px">Faire un virement</h2>
+      <div style="background:var(--color-surface);border-radius:var(--radius-md);padding:24px;display:grid;gap:10px">
+        <p style="margin:0;font-size:14px;color:color-mix(in srgb, var(--color-text) 65%, transparent);text-transform:uppercase;letter-spacing:0.05em">Banque</p>
+        <p style="margin:0 0 8px;font-size:16px;font-weight:600">Afriland First Bank — agence de Garoua</p>
+        <p style="margin:0;font-size:14px;color:color-mix(in srgb, var(--color-text) 65%, transparent);text-transform:uppercase;letter-spacing:0.05em">Titulaire</p>
+        <p style="margin:0 0 8px;font-size:16px;font-weight:600">ACULMAF</p>
+        <p style="font-size:13.5px;line-height:1.6;margin:8px 0 0;color:color-mix(in srgb, var(--color-text) 72%, transparent)">Le RIB complet est communiqué sur simple demande, par téléphone, e-mail ou via le formulaire de contact.</p>
+      </div>
+    </div>
+    <div>
+      <h2 style="font-size:22px;margin:0 0 16px">Nous contacter pour organiser un don</h2>
+      <p style="font-size:15px;line-height:1.65;margin:0 0 20px;color:color-mix(in srgb, var(--color-text) 80%, transparent)">Don en nature, mécénat d'entreprise, partenariat autour du FIAMA 2026 : parlons-en directement pour trouver la formule la plus adaptée.</p>
+      <a href="contact.html" class="btn btn-primary btn-block">Contacter l'ACULMAF</a>
+    </div>
+  </div>
+</section>
+
+<section style="max-width:1200px;margin:0 auto;padding:calc(2.5*28px) clamp(20px,5vw,72px)">
+  <blockquote style="font-family:var(--font-heading);font-weight:400;font-size:clamp(20px,2.2vw,26px);line-height:1.5;max-width:40ch;margin:0;color:var(--color-accent-800)">« Soutenir le FIAMA, c'est s'associer à un modèle de résilience culturelle unique, officiellement reconnu par l'État du Cameroun. »</blockquote>
+  <p style="font-size:15px;margin:20px 0 0;color:color-mix(in srgb, var(--color-text) 70%, transparent)">— Note conceptuelle du FIAMA 2026</p>
+</section>
+
+<footer style="background:var(--color-accent-900);color:var(--color-neutral-100)">
+  <div style="max-width:1200px;margin:0 auto;padding:calc(2.5*28px) clamp(20px,5vw,72px) 28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:36px">
+    <div>
+      <p style="font-family:var(--font-heading);font-size:20px;margin:0 0 12px">ACULMAF</p>
+      <p style="font-size:14px;line-height:1.6;color:color-mix(in srgb, var(--color-neutral-100) 75%, transparent);max-width:32ch;margin:0">Association pour la Promotion de la Culture Mafa — Garoua, Cameroun. Depuis 2008.</p>
+    </div>
+    <div>
+      <p style="font-size:13px;letter-spacing:0.06em;text-transform:uppercase;font-weight:600;margin:0 0 14px;color:var(--color-accent-2-200)">Navigation</p>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <a href="index.html" style="color:var(--color-neutral-100);font-size:14px">Accueil</a>
+        <a href="a-propos.html" style="color:var(--color-neutral-100);font-size:14px">À propos</a>
+        <a href="evenements.html" style="color:var(--color-neutral-100);font-size:14px">Événements</a>
+        <a href="galerie.html" style="color:var(--color-neutral-100);font-size:14px">Galerie</a>
+      </div>
+    </div>
+    <div>
+      <p style="font-size:13px;letter-spacing:0.06em;text-transform:uppercase;font-weight:600;margin:0 0 14px;color:var(--color-accent-2-200)">Contact</p>
+      <p style="font-size:14px;line-height:1.8;margin:0;color:color-mix(in srgb, var(--color-neutral-100) 88%, transparent)">Garoua, Cameroun<br/>+237 77 87 82 86<br/>viche.germee@gmail.com</p>
+    </div>
+  </div>
+  <div style="max-width:1200px;margin:0 auto;padding:20px clamp(20px,5vw,72px);border-top:1px solid color-mix(in srgb, var(--color-neutral-100) 18%, transparent);font-size:12.5px;color:color-mix(in srgb, var(--color-neutral-100) 65%, transparent)">© 2026 ACULMAF. Tous droits réservés.</div>
+</footer>
+
+<div id="don-modal" class="dialog-backdrop" style="display:none">
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="don-modal-title" style="width:min(520px, 100%)">
+
+    <div id="don-modal-attente">
+      <p id="don-modal-title" class="dialog-title">Confirmez le paiement sur votre téléphone</p>
+      <p class="dialog-body" style="margin-bottom:16px">Une notification a été envoyée au numéro indiqué. Validez-la avec votre code habituel pour finaliser votre don.</p>
+      <div style="border-radius:var(--radius-md);overflow:hidden;border:1px solid var(--color-divider);background:#fff">
+        <iframe id="don-iframe" title="Paiement Monetbil" style="width:100%;height:420px;border:0;display:block"></iframe>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" id="don-annuler" class="btn btn-secondary">Annuler</button>
+      </div>
+    </div>
+
+    <div id="don-modal-succes" style="display:none;text-align:center;padding:12px">
+      <p class="dialog-title" style="font-size:22px">Merci pour votre don !</p>
+      <p class="dialog-body" style="margin-bottom:20px">Votre paiement a été confirmé. Grâce à votre soutien, l'ACULMAF poursuit la sauvegarde du patrimoine Mafa et l'organisation du FIAMA 2026.</p>
+      <button type="button" class="btn btn-primary" id="don-fermer-succes">Fermer</button>
+    </div>
+
+    <div id="don-modal-erreur" style="display:none;text-align:center;padding:12px">
+      <p class="dialog-title" style="font-size:22px">Le paiement n'a pas abouti</p>
+      <p id="don-erreur-message" class="dialog-body" style="margin-bottom:20px">Le paiement a été annulé ou a échoué. Vérifiez votre solde et votre réseau, puis réessayez.</p>
+      <div class="dialog-actions" style="justify-content:center">
+        <button type="button" class="btn btn-secondary" id="don-fermer-erreur">Fermer</button>
+        <button type="button" class="btn btn-primary" id="don-reessayer">Réessayer</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+(function () {
+  var form = document.getElementById('don-form');
+  var submitBtn = document.getElementById('don-submit');
+  var erreurBox = document.getElementById('don-erreur');
+  var modal = document.getElementById('don-modal');
+  var modalAttente = document.getElementById('don-modal-attente');
+  var modalSucces = document.getElementById('don-modal-succes');
+  var modalErreur = document.getElementById('don-modal-erreur');
+  var iframe = document.getElementById('don-iframe');
+  var annulerBtn = document.getElementById('don-annuler');
+  var fermerSuccesBtn = document.getElementById('don-fermer-succes');
+  var fermerErreurBtn = document.getElementById('don-fermer-erreur');
+  var reessayerBtn = document.getElementById('don-reessayer');
+
+  var pollTimer = null;
+  var pollDeadline = null;
+  var currentRef = null;
+
+  function showErreurForm(message) {
+    erreurBox.textContent = message;
+    erreurBox.style.display = 'block';
+  }
+  function clearErreurForm() {
+    erreurBox.style.display = 'none';
+    erreurBox.textContent = '';
+  }
+
+  function ouvrirModalAttente(paymentUrl) {
+    modalAttente.style.display = 'block';
+    modalSucces.style.display = 'none';
+    modalErreur.style.display = 'none';
+    iframe.src = paymentUrl;
+    modal.style.display = 'grid';
+  }
+  function afficherSucces() {
+    modalAttente.style.display = 'none';
+    modalErreur.style.display = 'none';
+    modalSucces.style.display = 'block';
+  }
+  function afficherErreur(message) {
+    modalAttente.style.display = 'none';
+    modalSucces.style.display = 'none';
+    modalErreur.style.display = 'block';
+    document.getElementById('don-erreur-message').textContent = message;
+  }
+  function fermerModal() {
+    modal.style.display = 'none';
+    iframe.src = 'about:blank';
+    arreterPolling();
+  }
+  function arreterPolling() {
+    if (pollTimer) { clearTimeout(pollTimer); pollTimer = null; }
+  }
+
+  function demarrerPolling(ref) {
+    currentRef = ref;
+    pollDeadline = Date.now() + 5 * 60 * 1000;
+    verifierStatut();
+  }
+
+  function verifierStatut() {
+    if (!currentRef) return;
+    fetch('/api/dons/statut?ref=' + encodeURIComponent(currentRef))
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        if (data.status === 'success') { afficherSucces(); arreterPolling(); return; }
+        if (data.status === 'failed') { afficherErreur('Le paiement a échoué. Vérifiez votre solde ou votre connexion réseau, puis réessayez.'); arreterPolling(); return; }
+        if (data.status === 'cancelled') { afficherErreur('Le paiement a été annulé.'); arreterPolling(); return; }
+        if (Date.now() > pollDeadline) { afficherErreur("Nous n'avons pas reçu de confirmation. Si le montant a été débité, contactez-nous — sinon, réessayez."); arreterPolling(); return; }
+        pollTimer = setTimeout(verifierStatut, 4000);
+      })
+      .catch(function () {
+        if (Date.now() > pollDeadline) { afficherErreur('Une erreur est survenue pendant la vérification du paiement. Réessayez.'); arreterPolling(); return; }
+        pollTimer = setTimeout(verifierStatut, 4000);
+      });
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    clearErreurForm();
+
+    var data = new FormData(form);
+    var amount = Number(data.get('amount'));
+    var operator = data.get('operator');
+    var phone = data.get('phone');
+    var name = data.get('name');
+
+    if (!amount || amount < 100) {
+      showErreurForm("Merci d'indiquer un montant d'au moins 100 FCFA.");
+      return;
+    }
+    var phoneDigits = String(phone || '').replace(/\D/g, '');
+    if (phoneDigits.length < 9) {
+      showErreurForm('Merci d\'indiquer un numéro de téléphone camerounais valide.');
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Envoi en cours…';
+
+    fetch('/api/dons/initier', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ amount: amount, operator: operator, phone: phone, name: name }),
+    })
+      .then(function (r) { return r.json().then(function (data) { return { ok: r.ok, data: data }; }); })
+      .then(function (result) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Faire le don';
+        if (!result.ok || !result.data.success) {
+          showErreurForm((result.data && result.data.message) || 'Impossible de lancer le paiement. Réessayez dans un instant.');
+          return;
+        }
+        ouvrirModalAttente(result.data.paymentUrl);
+        demarrerPolling(result.data.paymentRef);
+      })
+      .catch(function () {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Faire le don';
+        showErreurForm('Impossible de contacter le serveur. Vérifiez votre connexion et réessayez.');
+      });
+  });
+
+  annulerBtn.addEventListener('click', fermerModal);
+  fermerSuccesBtn.addEventListener('click', function () { fermerModal(); form.reset(); });
+  fermerErreurBtn.addEventListener('click', fermerModal);
+  reessayerBtn.addEventListener('click', function () {
+    fermerModal();
+    form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event('submit', { cancelable: true }));
+  });
+})();
+</script>
+
+</body>
+</html>
